@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIFM Knowledge Base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#2c2362; --indigo-2:#473b9e; --indigo-soft:#6a5fc4;
+    --gold:#c39a3c; --gold-soft:#e3c885;
+    --forest:#3c6b4f; --forest-soft:#6b9b7c;
+    --clay:#9d6b3f; --clay-soft:#c79a6e;
+    --paper:#f4f1e8; --paper-2:#ece7d8; --card:#fbfaf5;
+    --ink:#1c1830; --ink-2:#4a4660; --line:#ded7c4; --danger:#b8503f;
+    --shadow:0 1px 2px rgba(28,24,48,.06), 0 8px 24px rgba(28,24,48,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold-soft);color:var(--ink)}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.18;letter-spacing:-.01em}
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit} button{font-family:inherit;cursor:pointer}
+
+  .topbar{position:sticky;top:0;z-index:50;background:var(--indigo);color:#fff;display:flex;align-items:center;gap:24px;padding:0 22px;height:62px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+  .brand .mark{width:30px;height:30px;border-radius:8px;flex:none;background:radial-gradient(circle at 50% 118%, var(--gold) 0 30%, transparent 31%),linear-gradient(var(--forest-soft),var(--forest));position:relative;overflow:hidden}
+  .brand .mark::after{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:3px;height:16px;background:rgba(255,255,255,.85);border-radius:2px;box-shadow:-5px 3px 0 -1px rgba(255,255,255,.6),5px 3px 0 -1px rgba(255,255,255,.6)}
+  .brand small{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:10px;opacity:.6;letter-spacing:.08em}
+  nav.tabs{display:flex;gap:2px;margin-left:6px;flex-wrap:wrap}
+  nav.tabs button{background:transparent;border:0;color:rgba(255,255,255,.72);padding:8px 13px;border-radius:9px;font-size:13.5px;font-weight:500;transition:.16s;white-space:nowrap}
+  nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+  nav.tabs button.active{color:var(--indigo);background:var(--gold-soft)}
+  .topbar .spacer{flex:1}
+  .topsearch{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:7px 11px;min-width:190px}
+  .topsearch input{background:transparent;border:0;outline:0;color:#fff;font-size:13px;width:100%;font-family:inherit}
+  .topsearch input::placeholder{color:rgba(255,255,255,.5)}
+  .topsearch svg{flex:none;opacity:.6}
+
+  main{max-width:1180px;margin:0 auto;padding:34px 22px 90px}
+  .page{display:none;animation:fade .35s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);font-weight:500}
+  .lead{font-size:16px;color:var(--ink-2);max-width:66ch}
+
+  .hero{margin-bottom:46px}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);max-width:20ch;margin:14px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+  .hero-quote{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin-top:22px;font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--ink-2);max-width:52ch}
+
+  .strata{margin:8px 0 50px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .stratum{display:grid;grid-template-columns:230px 1fr;gap:0;color:#fff;position:relative}
+  .stratum .label{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+  .stratum .label .lv{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;opacity:.8}
+  .stratum .label .nm{font-family:'Fraunces',serif;font-size:23px;font-weight:600}
+  .stratum .label .sub{font-size:12.5px;opacity:.82}
+  .stratum .chips{padding:20px 24px;display:flex;flex-wrap:wrap;gap:9px;align-content:center;background:rgba(255,255,255,.07)}
+  .stratum .chips button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;padding:7px 13px;border-radius:30px;font-size:13px;font-weight:500;transition:.15s}
+  .stratum .chips button:hover{background:#fff;color:var(--ink);border-color:#fff;transform:translateY(-1px)}
+  .s-micro{background:linear-gradient(120deg,var(--forest),#2f5640)}
+  .s-meso{background:linear-gradient(120deg,var(--clay),#7c5230)}
+  .s-macro{background:linear-gradient(120deg,#3a2f6f,var(--indigo))}
+
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:48px 0 18px;flex-wrap:wrap}
+  .section-head h2{font-size:26px}
+  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .toc-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 19px;cursor:pointer;transition:.18s;display:flex;gap:15px;align-items:flex-start;text-align:left;width:100%}
+  .toc-item:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .toc-item .num{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--gold);line-height:1;flex:none;width:34px;letter-spacing:.04em;padding-top:4px}
+  .toc-item .nm{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin-bottom:3px}
+  .toc-item .meta{font-size:12.5px;color:var(--ink-2)}
+  .toc-item .lvtag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;padding:2px 7px;border-radius:5px;margin-top:8px;display:inline-block}
+
+  .stat-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .stat{background:var(--indigo);color:#fff;border-radius:var(--radius);padding:18px 22px;flex:1;min-width:150px}
+  .stat b{font-family:'Fraunces',serif;font-size:34px;font-weight:600;display:block;color:var(--gold-soft)}
+  .stat span{font-size:12.5px;opacity:.82}
+
+  .kb{display:grid;grid-template-columns:268px 1fr;gap:30px;align-items:start}
+  .kb-nav{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;max-height:calc(100vh - 110px);overflow:auto}
+  .kb-nav .navlabel{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--ink-2);padding:6px 12px 8px}
+  .kb-nav .chap{border-radius:10px;overflow:hidden;margin-bottom:2px}
+  .kb-nav .chap > button{width:100%;text-align:left;background:transparent;border:0;padding:11px 12px;display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:600;color:var(--ink);transition:.15s}
+  .kb-nav .chap > button:hover{background:var(--paper-2)}
+  .kb-nav .chap > button.open{background:var(--indigo);color:#fff}
+  .kb-nav .chap > button .cn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);width:24px;flex:none}
+  .kb-nav .chap > button.open .cn{color:var(--gold-soft)}
+  .kb-nav .subs{display:none;padding:4px 0 8px 42px}
+  .kb-nav .subs.show{display:block}
+  .kb-nav .subs button{display:block;width:100%;text-align:left;background:transparent;border:0;padding:5px 8px;font-size:12.5px;color:var(--ink-2);border-radius:6px;transition:.12s}
+  .kb-nav .subs button:hover{color:var(--indigo);background:var(--paper-2)}
+
+  .reader{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px;min-height:60vh}
+  .reader .crumb{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--clay);margin-bottom:10px}
+  .reader h2{font-size:30px;margin-bottom:6px}
+  .reader > p.sub{color:var(--ink-2);font-size:15px;margin-bottom:22px}
+  .reader h3{font-size:18.5px;margin:28px 0 9px;color:var(--indigo);scroll-margin-top:80px}
+  .reader p{margin-bottom:13px;font-size:15px;color:#332e47}
+  .reader ul{margin:0 0 14px 20px}
+  .reader li{margin-bottom:7px;font-size:14.5px}
+  .reader .kv{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+  .reader .kv .row{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+  .reader .kv .row:first-child{border-top:0}
+  .reader .kv .k{background:var(--paper);padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-2);letter-spacing:.03em}
+  .reader .kv .v{padding:9px 14px;font-size:14px}
+  .pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;padding:3px 9px;border-radius:20px;margin:0 5px 5px 0;border:1px solid var(--line);background:var(--paper)}
+  .note{background:var(--paper);border:1px dashed var(--clay-soft);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--ink-2);margin:18px 0}
+  .xref{margin-top:6px;font-size:13px}
+  .xref a{color:var(--indigo-2);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold-soft);cursor:pointer}
+  .xref a:hover{background:var(--gold-soft)}
+
+  .lv-micro{background:rgba(60,107,79,.13);color:var(--forest)}
+  .lv-meso{background:rgba(157,107,63,.14);color:var(--clay)}
+  .lv-macro{background:rgba(44,35,98,.12);color:var(--indigo-2)}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px;align-items:center}
+  .filters .flabel{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink-2);margin-right:2px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:12.5px;font-weight:500;color:var(--ink-2);transition:.15s}
+  .chip:hover{border-color:var(--gold)}
+  .chip.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 19px;transition:.18s;display:flex;flex-direction:column}
+  .gcard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .gcard h4{font-size:16px;margin-bottom:6px}
+  .gcard .def{font-size:13.5px;color:var(--ink-2);flex:1}
+  .gcard .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.04em;padding:3px 8px;border-radius:5px;background:var(--paper-2);color:var(--ink-2)}
+
+  .livebadge{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--forest);background:rgba(60,107,79,.1);padding:4px 10px;border-radius:20px;font-weight:500}
+  .livebadge .dot{width:7px;height:7px;border-radius:50%;background:var(--forest);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .arow{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;display:flex;gap:18px;align-items:center;transition:.16s;margin-bottom:10px}
+  .arow:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+  .arow .date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--clay);width:74px;flex:none;text-align:center;line-height:1.3}
+  .arow .date b{display:block;font-size:20px;color:var(--ink);font-family:'Fraunces',serif}
+  .arow .body{flex:1}
+  .arow .body h4{font-size:15.5px;margin-bottom:3px}
+  .arow .body .src{font-size:12.5px;color:var(--ink-2)}
+  .arow .body .tags{margin-top:7px}
+  .arow .go{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--indigo-2);border:1px solid var(--line);padding:7px 12px;border-radius:8px;flex:none;background:var(--paper);transition:.15s}
+  .arow .go:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .arow .actions{display:flex;gap:8px;flex:none;align-items:center}
+  .arow .dbtoggle{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);transition:.15s;white-space:nowrap}
+  .arow .dbtoggle.add{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .arow .dbtoggle.add:hover{background:#2f5640}
+  .arow .dbtoggle.remove{background:transparent;color:var(--danger);border-color:var(--danger)}
+  .arow .dbtoggle.remove:hover{background:var(--danger);color:#fff}
+  .arow .dbtoggle.add.muted{background:transparent;color:var(--forest);border-color:var(--forest-soft)}
+  .arow .dbtoggle.remove.muted{opacity:.5}
+  .arow .dbtoggle.muted:hover{opacity:1}
+  .arow.is-in{border-color:rgba(60,107,79,.45);box-shadow:0 0 0 1px rgba(60,107,79,.18)}
+  .statusbadge{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;padding:2px 8px;border-radius:5px;margin-left:9px;vertical-align:middle;font-weight:500}
+  .statusbadge.in{background:rgba(60,107,79,.14);color:var(--forest)}
+  .statusbadge.pending{background:rgba(157,107,63,.14);color:var(--clay)}
+  .dbcounter{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2);margin-left:auto;padding:6px 0;align-self:center}
+  .crawlbox{background:linear-gradient(120deg,#3a2f6f,var(--indigo));color:#fff;border-radius:var(--radius);padding:18px 20px;margin:0 0 18px;box-shadow:var(--shadow)}
+  .crawlrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .crawllabel{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;opacity:.75}
+  .crawltitle{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin:3px 0 4px}
+  .crawlmeta{font-size:12.5px;opacity:.85}
+  .crawlmeta b{color:var(--gold-soft)}
+  .crawlbtn{background:var(--gold);color:var(--indigo);border:0;font-weight:700;font-size:13px;padding:11px 18px;border-radius:10px;transition:.15s;white-space:nowrap}
+  .crawlbtn:hover{background:var(--gold-soft)}
+  .crawlnote{margin-top:12px;font-size:12px;opacity:.82;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px;transition:.16s}
+  .pcard.published{border-color:rgba(60,107,79,.45);box-shadow:0 0 0 1px rgba(60,107,79,.16)}
+  .pcard .phead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+  .pcat{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;padding:3px 9px;border-radius:5px;font-weight:500}
+  .pstatus{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:5px;font-weight:500}
+  .pstatus.pub{background:rgba(60,107,79,.14);color:var(--forest)}
+  .pstatus.draft{background:rgba(157,107,63,.14);color:var(--clay)}
+  .pexpand{margin-left:auto;background:transparent;border:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2)}
+  .pexpand:hover{color:var(--indigo)}
+  .pcard .ptitle{font-family:'Fraunces',serif;font-size:18px;font-weight:600;cursor:pointer;line-height:1.3}
+  .pcard .ptitle:hover{color:var(--indigo)}
+  .pcard .pbody{font-size:14px;color:#332e47;white-space:pre-line;line-height:1.75;max-height:0;overflow:hidden;transition:max-height .28s ease}
+  .pcard .pbody.open{max-height:4000px;border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+  .pcard .pfoot{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .pbtn{font-size:12px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);transition:.15s}
+  .pbtn:hover{border-color:var(--gold)}
+  .pbtn.copy{color:var(--indigo-2)}
+  .pubtoggle{font-size:12px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--forest);transition:.15s}
+  .pubtoggle.draft{background:transparent;color:var(--forest)}
+  .pubtoggle.draft:hover{background:var(--forest);color:#fff}
+  .pubtoggle.pub{background:var(--forest);color:#fff}
+  .pubtoggle.pub:hover{background:#2f5640}
+
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;transition:.18s;display:flex;flex-direction:column}
+  .scard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+  .scard .visual{padding:26px 22px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+  .scard .visual .qt{font-family:'Fraunces',serif;font-size:18px;font-weight:600;line-height:1.32}
+  .scard .visual .from{font-family:'JetBrains Mono',monospace;font-size:10.5px;opacity:.85;letter-spacing:.05em}
+  .scard .foot{padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+  .scard .foot .fmt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2)}
+  .scard .foot button{font-size:11.5px;font-weight:600;color:var(--indigo-2);background:transparent;border:1px solid var(--line);padding:5px 11px;border-radius:7px;transition:.15s}
+  .scard .foot button:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+  .bigsearch{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--indigo);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:8px}
+  .bigsearch input{flex:1;border:0;outline:0;background:transparent;font-size:17px;font-family:inherit;color:var(--ink)}
+  .sresult{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:9px;cursor:pointer;transition:.15s;display:flex;gap:14px;align-items:flex-start}
+  .sresult:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+  .sresult .kind{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;padding:4px 9px;border-radius:6px;flex:none;margin-top:2px}
+  .sresult h4{font-size:15px;margin-bottom:2px}
+  .sresult p{font-size:13px;color:var(--ink-2);margin:0}
+  mark{background:var(--gold-soft);color:var(--ink);padding:0 2px;border-radius:3px}
+  .empty{text-align:center;color:var(--ink-2);padding:50px 20px;font-size:14px}
+
+  .footer-note{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2);font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+  @media(max-width:860px){
+    .kb{grid-template-columns:1fr}
+    .kb-nav{position:static;max-height:none}
+    .stratum{grid-template-columns:1fr}
+    nav.tabs{display:none}
+    .topsearch{min-width:0}
+    .reader{padding:24px 20px}
+    .reader .kv .row{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+  :focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span>SIFM<small> KNOWLEDGE BASE</small></span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Primary">
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="kb">Knowledge Base</button>
+    <button data-tab="glossary">Glossary</button>
+    <button data-tab="articles">Articles</button>
+    <button data-tab="social">Social Assets</button>
+    <button data-tab="search">Search</button>
+  </nav>
+  <div class="spacer"></div>
+  <label class="topsearch" aria-label="Quick search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="quickSearch" placeholder="Search the database…" autocomplete="off">
+  </label>
+</div>
+
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <span class="eyebrow">Systemic Investing Field Mapping · Internal Knowledge Base</span>
+      <h1>A forest doesn't thrive just because more trees are <em>planted</em>.</h1>
+      <p class="lead">The internal reference database for the SIFM ecosystem — a single place to look up topics, retrieve specific articles and projects, and search across the field's roles, dynamics, tensions and terminology.</p>
+      <p class="hero-quote">It depends on the root systems and mycelial networks beneath them.</p>
+    </div>
+
+    <span class="eyebrow">Browse by level · Three-level field cross-section</span>
+    <div class="section-head" style="margin-top:8px"><h2 style="font-size:22px">Topics are tagged along the resource ↔ change and micro ↔ macro axes</h2></div>
+    <div class="strata" id="strata">
+      <div class="stratum s-micro">
+        <div class="label"><span class="lv">MICRO · TREES &amp; FRUITS</span><span class="nm">Trees &amp; Fruits</span><span class="sub">Systems investing initiatives</span></div>
+        <div class="chips" data-level="micro"></div>
+      </div>
+      <div class="stratum s-meso">
+        <div class="label"><span class="lv">MESO · ROOTS &amp; MYCELIUM</span><span class="nm">Roots &amp; Mycelium</span><span class="sub">Backbones, weavers, coordination infrastructure</span></div>
+        <div class="chips" data-level="meso"></div>
+      </div>
+      <div class="stratum s-macro">
+        <div class="label"><span class="lv">MACRO · SOIL &amp; SUNSHINE</span><span class="nm">Soil &amp; Sunshine</span><span class="sub">Field building and enabling conditions</span></div>
+        <div class="chips" data-level="macro"></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Knowledge Topics</h2>
+      <span class="lead" style="font-size:13px">Ten reference topics covering the SIFM ecosystem. Click any topic to open it, or jump straight to search.</span>
+    </div>
+    <div class="toc" id="homeToc"></div>
+
+    <div class="stat-row">
+      <div class="stat"><b>42</b><span>Deep-dive interviews · four continents</span></div>
+      <div class="stat"><b>9 + 9 + 9</b><span>Structural dynamics · common grounds · creative tensions</span></div>
+      <div class="stat"><b>70<small>+</small></b><span>System variables · 23 leverage points</span></div>
+      <div class="stat"><b>12</b><span>Feedback loops (7 reinforcing · 5 balancing)</span></div>
+    </div>
+
+    <p class="footer-note">Internal reference database · v0.2 · Content drawn from the SIFM Summit Handbook (Apr 2026, Rio) · "Articles" and "Glossary" live/auto-update states are indicative and require a backend.</p>
+  </section>
+
+  <!-- ===================== KNOWLEDGE BASE ===================== -->
+  <section class="page" id="page-kb">
+    <span class="eyebrow">Knowledge Base</span>
+    <div class="section-head"><h2 style="font-size:26px">Browse the database by topic</h2></div>
+    <div class="kb">
+      <aside class="kb-nav" id="kbNav" aria-label="Topic navigation"></aside>
+      <article class="reader" id="reader"></article>
+    </div>
+  </section>
+
+  <!-- ===================== GLOSSARY ===================== -->
+  <section class="page" id="page-glossary">
+    <span class="eyebrow">Glossary</span>
+    <div class="section-head">
+      <h2 style="font-size:26px">Key SIFM Terms</h2>
+      <span class="livebadge"><span class="dot"></span>Live updates (indicative) · last synced 2026-06-22</span>
+    </div>
+    <div class="note">📌 <b>Honest flag:</b> "Live updates" require a backend / API to be truly automatic. In this prototype the glossary is a manually maintained term pool, with a timestamp standing in for the future auto-sync.</div>
+    <div class="filters" id="glossFilters"></div>
+    <div class="grid" id="glossGrid"></div>
+  </section>
+
+  <!-- ===================== ARTICLES ===================== -->
+  <section class="page" id="page-articles">
+    <span class="eyebrow">External Articles</span>
+    <div class="section-head">
+      <h2 style="font-size:26px">SIFM-related Articles &amp; Reports</h2>
+      <span class="livebadge"><span class="dot"></span>Monthly auto-collection (indicative) · next fetch 2026-07-01</span>
+    </div>
+    <div class="note">📌 <b>Honest flag:</b> Real "monthly auto-fetching" needs a crawler / RSS / API plus a scheduled backend (a higher-cost, next-phase build). The prototype uses real field literature as indicative data, with source tags and month grouping so you can validate the retrieval experience first. Use <b>Add to DB / Remove</b> on each article to curate which ones enter the database after review — curation state is per-session in this prototype, so shared persistence across colleagues also needs the backend.</div>
+    <div class="crawlbox" id="crawlBox">
+      <div class="crawlrow">
+        <div>
+          <div class="crawllabel">SCHEDULED CRAWL</div>
+          <div class="crawltitle">Every other Monday · 09:00</div>
+          <div class="crawlmeta">Next run <b id="crawlNext">—</b> · Last run <span id="crawlLast">never</span></div>
+        </div>
+        <button id="crawlBtn" class="crawlbtn">Run crawl now (simulate)</button>
+      </div>
+      <div class="crawlnote" id="crawlMsg">Simulation only in this prototype — a real biweekly crawler needs a backend. Newly found articles arrive in the <b>Pending</b> queue for your team to review before adding.</div>
+    </div>
+    <div class="filters" id="artFilters"></div>
+    <div class="filters" id="artStatus"></div>
+    <div id="artList"></div>
+  </section>
+
+  <!-- ===================== SOCIAL ===================== -->
+  <section class="page" id="page-social">
+    <span class="eyebrow">Social Media Assets</span>
+    <div class="section-head">
+      <h2 style="font-size:26px">SIFM post drafts</h2>
+      <span class="lead" style="font-size:13px">Long-form posts written from the database, ready to review and publish. Mark each one as published so the team can track what has already gone out.</span>
+    </div>
+    <div class="filters" id="postCat"></div>
+    <div class="filters" id="postStatus"></div>
+    <div id="postList"></div>
+  </section>
+
+  <!-- ===================== SEARCH ===================== -->
+  <section class="page" id="page-search">
+    <span class="eyebrow">Search</span>
+    <div class="section-head"><h2 style="font-size:26px">Keyword Search</h2></div>
+    <div class="bigsearch">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="mainSearch" placeholder="Search topics, terms, articles, social assets…" autocomplete="off">
+    </div>
+    <div class="filters" id="searchKinds"></div>
+    <div id="searchResults"><p class="empty">Start typing to search — try "leverage", "Polycapital", "Global South", or "fiduciary".</p></div>
+  </section>
+
+</main>
+
+<script>
+/* ============== DATA ============== */
+const LV = {micro:['lv-micro','MICRO'],meso:['lv-meso','MESO'],macro:['lv-macro','MACRO']};
+
+const chapters = [
+  {n:'01',level:'macro',title:'Why Systemic Investing',en:'The Case for the Field',
+   sub:'The polycrisis, System-first inversion, The Pre-scaling Trap, The forest metaphor, Central research question',
+   body:`<h3>The polycrisis as starting point</h3>
+   <p>Systemic investing exists because the crises it responds to are entangled: climate, food, energy, housing and inequality reinforce one another, and no single intervention can shift them. This is the <b>polycrisis</b> — multiple systemic crises operating at once and amplifying each other.</p>
+   <h3>System-first inversion of logic</h3>
+   <p>Conventional investing starts with capital searching for returns. Systemic investing inverts this: the <b>system's needs</b> determine what capital is required, in what form, and at what timing. You begin by understanding the system you aim to transform, then design the capital around it — not the other way around.</p>
+   <h3>The Pre-scaling Trap</h3>
+   <p>The field is caught in a self-reinforcing bind. Building shared infrastructure requires demonstrated cases and evidence to attract resources — but generating that evidence requires the very infrastructure that does not yet exist. Both the field-building loop and the capital-flow loop are mutually dependent, and both currently operate below critical threshold. Breaking the trap requires flexible, catalytic funding flowing to field-level coordination, not just to individual initiatives.</p>
+   <h3>The forest metaphor — why the map is designed this way</h3>
+   <p>A forest does not thrive just because more trees are planted. It thrives because the soil is rich, the root systems are connected, and the mycelial networks beneath the surface distribute nutrients to where they are needed. The visible work of systemic investing — initiatives, capital deployment, enterprise creation — depends entirely on infrastructure most actors never see. A gap at any level constrains every other level.</p>
+   <h3>Central research question</h3>
+   <p><i>How can a field rooted in transformation build the coordination and legitimacy it needs to grow — without becoming the very system it seeks to change?</i></p>
+   <div class="note">This topic's "evidence → belief → capital" loop is expanded into a full flywheel under <span class="xref"><a onclick="openChapter('07')">Topic 07 · Storyline 1 (Evidence)</a></span>.</div>`,
+   tags:['Polycrisis','Pre-scaling Trap','Forest Metaphor','System-First']},
+
+  {n:'02',level:'micro',title:'What Systemic Investing Is',en:'Definition & Hallmarks',
+   sub:'Definition, The 16 Hallmarks, Varieties of SI, Multi-level perspective, What it is not',
+   body:`<h3>Definition</h3>
+   <p><b>Systemic Investing (SI)</b> is an approach to capital deployment designed for transforming real-economy systems — food, energy, housing and so on — by using systems thinking to analyze root causes and act on leverage points, typically across multiple asset classes through multi-stakeholder coalitions.</p>
+   <h3>The 16 Hallmarks</h3>
+   <p>The hallmarks form a working checklist for judging whether an initiative is genuinely systemic. They cluster across the transformation process:</p>
+   <ul>
+     <li><b>Grounding &amp; intent</b> — Systems Mindset, Transformational Intent</li>
+     <li><b>Diagnosis</b> — Systems Analysis, Systems Mapping, System Boundary, Leverage Points Nesting</li>
+     <li><b>Strategy</b> — Theory of Transformation, Transition Pathways, System Financing Needs</li>
+     <li><b>Structuring &amp; orchestration</b> — Coalition Building &amp; Orchestration, Investment Architecture, Strategic Investment Portfolio, Investment Vehicle Design</li>
+     <li><b>Feedback</b> — Combinatorial Effects, Measurement / Learning &amp; Sensemaking</li>
+   </ul>
+   <h3>Varieties of Systemic Investing</h3>
+   <ul>
+     <li><b>Place-issue constellations</b> — a specific place and issue combined</li>
+     <li><b>Regional sustainable development</b> — geography-led transformation</li>
+     <li><b>Industry / value-chain transformation</b> — issue-area-led across a sector</li>
+     <li><b>System infrastructure change</b> — changing the underlying enabling systems</li>
+   </ul>
+   <h3>Multi-level perspective</h3>
+   <p>SI draws on transitions theory's three nested levels: <b>niche-innovations</b> (micro), the <b>sociotechnical regime</b> (meso), and the <b>sociotechnical landscape</b> (macro). Transformation happens when niche innovations break through against an entrenched regime under landscape pressure.</p>
+   <h3>What it is not</h3>
+   <p>Not included in the field's boundary: conventional investing without a systems lens, standard ESG or company-level impact investing, and sector-specific system maps used in isolation.</p>`,
+   tags:['Definition','Hallmarks','Combinatorial Effects','Varieties','Multi-level']},
+
+  {n:'03',level:'meso',title:'Ecosystem Role Map',en:'Three Levels, One Living System',
+   sub:'Three interdependent levels, The resource-change spectrum, The roles, Key role definitions, How to use',
+   body:`<h3>Three interdependent levels</h3>
+   <p><b>Micro (trees &amp; fruits)</b> — systems investing initiatives, the visible work. <b>Meso (roots &amp; mycelium)</b> — financial backbones, local backbones, relational weavers and the coordination infrastructure that connects initiatives. <b>Macro (soil, water, air)</b> — field building and the enabling conditions that make the whole ecosystem viable. A gap at any single level constrains the whole system.</p>
+   <h3>The resource ↔ change spectrum</h3>
+   <p>The architecture is not a pipeline from funder to beneficiary. It is a mesh of reciprocal relationships where capital, knowledge, legitimacy and governance authority flow in multiple directions. One organization often plays multiple roles, and one role may be shared by many — position is indicative, not fixed.</p>
+   <h3>The roles</h3>
+   <ul>
+     <li><b>Resource Providers</b> — private wealth, philanthropic entities, corporates, institutional investors, public &amp; multilateral actors</li>
+     <li><b>Polycapital</b> — the diverse capital forms deployed (see Topic 04)</li>
+     <li><b>Financial Backbones</b> — capital orchestrators, financial &amp; tech service providers</li>
+     <li><b>Local Backbones</b> — system stewards, local service providers</li>
+     <li><b>Systems Change Activities</b> — research, advocacy, financial structuring, capacity building, direct implementation</li>
+     <li><b>Local Organizations</b> — enterprises, SMEs, grassroots, public sector, civil society</li>
+     <li><b>Field Builders</b> — convenors, standard-setters, ecosystem funders, mindset shapers</li>
+     <li><b>Relational Weavers</b> — sensemakers, connectors, trustbuilders, convenors (the "enzymes")</li>
+   </ul>
+   <h3>Key role definitions</h3>
+   <div class="kv">
+     <div class="row"><div class="k">Capital Orchestrator</div><div class="v">Mobilizes, coordinates and deploys financial capital for systems transformation, within a financial backbone.</div></div>
+     <div class="row"><div class="k">System Steward</div><div class="v">Nurtures the evolution of a local ecosystem through relational coordination rather than top-down control, within a local backbone.</div></div>
+   </div>
+   <h3>How to use this map</h3>
+   <ul><li><b>Locate yourself</b> — which level, which side, which roles?</li><li><b>Identify gaps</b> — what functions is no one playing? Look especially at the under-resourced meso layer.</li><li><b>Build coalitions</b> — who do you need to connect with across levels?</li></ul>`,
+   tags:['Micro/Meso/Macro','Backbone','Relational Weaver','Capital Orchestrator','System Steward']},
+
+  {n:'04',level:'micro',title:'Polycapital',en:'Beyond Financial Capital',
+   sub:'Four capital families, Economic capital sub-types, Charitable to commercial, Why it matters',
+   body:`<h3>Four capital families</h3>
+   <p><b>Polycapital</b> is the combined use of diverse capital forms rather than financial capital alone:</p>
+   <ul>
+     <li><b>Economic</b> — grants, debt, equity, guarantees, hybrid / mezzanine instruments</li>
+     <li><b>Social</b> — trust &amp; relationships, networks &amp; coalitions, convening capacity</li>
+     <li><b>Cultural</b> — Indigenous knowledge, research &amp; frameworks, practitioner expertise</li>
+     <li><b>Symbolic</b> — legitimacy &amp; credibility, narrative power, political authority</li>
+   </ul>
+   <h3>Economic capital sub-types</h3>
+   <div class="kv">
+     <div class="row"><div class="k">Non-repayable (grants)</div><div class="v">Philanthropic grants, government grants &amp; subsidies, corporate donations</div></div>
+     <div class="row"><div class="k">Debt</div><div class="v">Bonds, loans</div></div>
+     <div class="row"><div class="k">Contingent / risk transfer</div><div class="v">Loan guarantees, first-loss agreements, insurance policies</div></div>
+     <div class="row"><div class="k">Equity</div><div class="v">Direct equity, venture capital, private equity, public equity</div></div>
+     <div class="row"><div class="k">Hybrid / mezzanine</div><div class="v">Convertible notes, convertible grants, revenue-based finance, redeemable equity</div></div>
+   </div>
+   <h3>From charitable to commercial</h3>
+   <p>Economic capital spans a continuum: non-repayable (grants) → charitable investment capital → catalytic commercial capital → conventional commercial capital. Blending across this continuum is central to systemic capital structuring.</p>
+   <h3>Why it matters</h3>
+   <p>Non-financial capital — political, social, narrative, relational — is often the <b>binding constraint</b>. A bioregional initiative may have financial capital and still fail for lack of political capital to change regulation, or social capital to build community trust. Naming and resourcing all capital forms is what distinguishes SI from finance-only approaches.</p>
+   <div class="note">The tension between leading with financial language versus the full multi-capital picture is examined in <span class="xref"><a onclick="openChapter('09')">Topic 09 · Tension 9</a></span>.</div>`,
+   tags:['Polycapital','Economic','Social','Cultural','Symbolic','Blended Finance']},
+
+  {n:'05',level:'macro',title:'Nine Common Grounds',en:'What the Field Agrees On',
+   sub:'Foundations, Infrastructure, Structural conditions',
+   body:`<h3>Foundations</h3>
+   <ul>
+     <li><b>1 · System-First Logic</b> — start by understanding the system, not by allocating capital. The system's needs determine the capital. This is the field's philosophical bedrock.</li>
+     <li><b>2 · The coordination function is essential</b> — no single organization holds all the levers. Some function must weave commercial investment, catalytic capital, grants and policy into one strategy. Where it lives is contested; that it is needed is not.</li>
+     <li><b>3 · The investor mindset is the deepest barrier</b> — the greatest obstacle is not a lack of instruments but a cognitive trap: short-termism, narrowly interpreted fiduciary duty, and the habit of externalizing systemic risk.</li>
+   </ul>
+   <h3>Infrastructure</h3>
+   <ul>
+     <li><b>4 · The map makes invisible dynamics visible</b> — practitioners call it a "narrative and mindset change tool" that shows investors why systems change is messy, nonlinear and slow.</li>
+     <li><b>5 · Evidence is the critical bottleneck</b> — concept has outpaced empirics. Evidence must include practitioner experience and community-generated data, not only academic case studies.</li>
+     <li><b>6 · Narrative is infrastructure</b> — narrative capacity is not a communications afterthought; it shapes investor mindsets, builds political will and sustains engagement through long timelines.</li>
+   </ul>
+   <h3>Structural conditions</h3>
+   <ul>
+     <li><b>7 · Relational capacity cannot be assumed</b> — the map captures the field's biochemistry, but the "enzymes" — weavers, facilitators, relational brokers — are missing. Trust-building requires intentional investment and years of presence.</li>
+     <li><b>8 · Incentives are a deeper layer</b> — how actors are incentivized determines how capital actually flows, regardless of what they espouse. Reshaping incentive architecture is where structural change takes root.</li>
+     <li><b>9 · Global South inclusion is structural</b> — the field's frameworks and language are overwhelmingly Northern-generated. This is not a diversity gap to patch but a structural limit on effectiveness and legitimacy.</li>
+   </ul>`,
+   tags:['Common Ground','Investor Mindset','Evidence','Narrative','Incentives','Global South']},
+
+  {n:'06',level:'meso',title:'Reading the System Map',en:'How to Read the CLD',
+   sub:'CLD versus role map, The symbolic language, How to read a storyline, Map scale, Design intentions and limitations',
+   body:`<h3>CLD versus the role map</h3>
+   <p>The <b>Causal Loop Diagram (CLD)</b> maps the field's structural dynamics — the reinforcing loops that drive growth and the balancing loops that constrain it. Unlike the Ecosystem Role Map (Topic 03), which shows <i>who plays what role</i>, the CLD shows <i>how the dynamics actually work</i>: what propels growth, what holds it back, and where small shifts might produce disproportionately large change.</p>
+   <h3>The symbolic language</h3>
+   <div class="kv">
+     <div class="row"><div class="k">Variable</div><div class="v">An element that rises or falls over time — e.g. Investor Confidence, Field Trust, Evidence Base</div></div>
+     <div class="row"><div class="k">Solid arrow (+)</div><div class="v">More (or less) of X → more (or less) of Y. Same direction; signals reinforcement</div></div>
+     <div class="row"><div class="k">Dashed arrow (−)</div><div class="v">More (or less) of X → less (or more) of Y. Opposite direction; signals counteraction</div></div>
+     <div class="row"><div class="k">R · Reinforcing Loop</div><div class="v">Amplifies change — virtuous (growth spiral) or vicious (decline spiral)</div></div>
+     <div class="row"><div class="k">B · Balancing Loop</div><div class="v">Counteracts change toward equilibrium — can stabilize or trap</div></div>
+     <div class="row"><div class="k">◆ Leverage Point</div><div class="v">A small, well-targeted shift producing disproportionately large change (shown in red on the map)</div></div>
+   </div>
+   <h3>How to read a storyline</h3>
+   <p>Each of the nine storylines (Topic 07) traces one path through the map — a reinforcing or balancing dynamic with its own logic, vulnerabilities and leverage points. Read them as stories about how the field works, not as technical diagrams.</p>
+   <h3>Map scale</h3>
+   <p>The full CLD contains <b>70+ variables, 23 leverage points, and 12 feedback loops (7 reinforcing, 5 balancing)</b>. A simplified version (rendered as a heart, after Senge's "mind, heart, and hand") is used for quick orientation; the full version is for detailed coalition-building.</p>
+   <h3>Design intentions and limitations</h3>
+   <p>The map deliberately captures <b>current reality</b>, not interventions. Every causal link is supported by interview evidence, but the map is not objective in a positivist sense — it is a synthesis of subjective perspectives from actors who see the system from different positions. It is designed to be challenged and evolved by the field it depicts.</p>`,
+   tags:['CLD','Reinforcing Loop','Balancing Loop','Leverage Point','Senge']},
+
+  {n:'07',level:'meso',title:'Nine Storylines',en:'Structural Dynamics',
+   sub:'Evidence, Fiduciary, Practitioner, Collaboration, Systems Washing, Policy, Languages, Conformity, Global South',
+   body:`<h3>How to read this topic</h3>
+   <p>Nine curated pathways through the CLD. Each names a structural dynamic, its core logic, and its leverage points (the levers that, if activated, shift the dynamic).</p>
+   <h3>R · Reinforcing storylines</h3>
+   <ul>
+     <li><b>1 · Evidence</b> — Evidence builds belief, belief moves capital. The central flywheel, currently starved at every junction. <i>Leverage:</i> Investor Mindset Shift, Research Evidence &amp; Narrative, Experiential Learning.</li>
+     <li><b>2 · Fiduciary</b> — Reframe the rules, release the capital. Narrow fiduciary readings and short-termism lock institutional capital. <i>Leverage:</i> Fiduciary Duty Reframing, Policy Alignment, Investment Vehicle &amp; Regulatory Infrastructure.</li>
+     <li><b>3 · Practitioner</b> — Build the people and infrastructure. The meso layer is the binding constraint; no training pipeline produces systemic practitioners. <i>Leverage:</i> Practitioner Development, Financial Backbone, Local Backbone.</li>
+     <li><b>4 · Collaboration</b> — Connect the field, the field grows stronger. Visibility enables coordination; coordination builds trust. <i>Leverage:</i> Field Intelligence Infrastructure, Field Trust Building, Cross-boundary Relational Infrastructure.</li>
+   </ul>
+   <h3>B · Balancing storylines (the traps)</h3>
+   <ul>
+     <li><b>5 · Systems Washing</b> — Without accountability, growth becomes undoing. Prestige attracts language without substance; impact washing's fate looms. <i>Leverage:</i> Impact Measurement Infrastructure, Peer Accountability &amp; Quality Assurance.</li>
+     <li><b>6 · Policy</b> — When policy serves the wrong masters. Incumbent capture neutralizes advocacy. <i>Leverage:</i> targeted, evidence-backed Policy Alignment in receptive jurisdictions.</li>
+     <li><b>7 · Languages</b> — Shared language turns energy into aligned action. Fragmented terminology raises perceived risk. <i>Leverage:</i> Interoperable Language &amp; Framework, Field Trust Building.</li>
+     <li><b>8 · Conformity</b> — Conformity crowds out communities. Adapting to institutional norms marginalizes place-based relevance. <i>Leverage:</i> Place-based Design, Investor Mindset Shift.</li>
+     <li><b>9 · Global South</b> — When only one worldview counts. Northern epistemologies narrow evidence diversity and erode legitimacy. <i>Leverage:</i> Challenging Predominant Northern Epistemologies, Place-based Design.</li>
+   </ul>
+   <div class="note">All leverage points are consolidated in <span class="xref"><a onclick="openChapter('08')">Topic 08 · Leverage Points</a></span>.</div>`,
+   tags:['Storylines','Evidence','Fiduciary','Systems Washing','Policy','Global South']},
+
+  {n:'08',level:'meso',title:'Leverage Points',en:'23 Points of Disproportionate Change',
+   sub:'Mindset and evidence, Rules and infrastructure, Field coordination, Integrity and place',
+   body:`<h3>What a leverage point is</h3>
+   <p>A place in the system where a small, well-targeted shift produces disproportionately large change. The full map identifies 23; the most-cited are grouped below by where they act.</p>
+   <h3>Mindset &amp; evidence</h3>
+   <ul>
+     <li><b>Investor Mindset Shift</b> — curated peer experiences (not webinars) where investors meet practitioners and see systems change firsthand. The shift is relational, not informational.</li>
+     <li><b>Research Evidence &amp; Narrative</b> — not just data, but compelling stories that translate systemic logic into investor-legible terms.</li>
+     <li><b>Experiential Learning</b> — practitioner-held knowledge captured and valued as evidence, not only academic case studies.</li>
+   </ul>
+   <h3>Rules &amp; infrastructure</h3>
+   <ul>
+     <li><b>Fiduciary Duty Reframing</b> — legal scholarship, precedent-setting cases and regulatory advocacy working in the same loop.</li>
+     <li><b>Investment Vehicle &amp; Regulatory Infrastructure</b> — new legal structures (steward-ownership, bioregional vehicles) for community-accountable investment.</li>
+     <li><b>Impact Measurement Infrastructure</b> — must capture systemic outcomes (relationships, narratives, governance), not just financial returns.</li>
+   </ul>
+   <h3>Field coordination</h3>
+   <ul>
+     <li><b>Field Intelligence Infrastructure</b> — shared maps, databases and learning platforms. SIFM itself is an experiment in this lever.</li>
+     <li><b>Financial / Local Backbone</b> — the field needs 4–5 new backbones to reach the critical mass for demonstrating combinatorial effects.</li>
+     <li><b>Interoperable Language &amp; Framework</b> — connecting the FEST ontology, TCI hallmarks and TWIST frameworks rather than replacing them.</li>
+     <li><b>Peer Accountability &amp; Quality Assurance</b> — a practitioner-governed equivalent of a standards body, designed for emergence not compliance.</li>
+   </ul>
+   <h3>Integrity &amp; place</h3>
+   <ul>
+     <li><b>Place-based Design</b> — grounded in community reality from inception, not retrofitted after institutional approval.</li>
+     <li><b>Challenging Northern Epistemologies</b> — the deepest lever: who designs frameworks, whose evidence standards apply, whose definition of success prevails.</li>
+   </ul>`,
+   tags:['Leverage Point','Mindset Shift','Backbone','Place-based','Accountability']},
+
+  {n:'09',level:'micro',title:'Nine Creative Tensions',en:'The Field\u2019s Adaptive Engine',
+   sub:'Capital vs network, Backbone vs stewardship, Shared vs translatable language, Returns vs integrity, Centre of the map, Sharing power, Practitioners, Speed vs depth, Multi-capital',
+   body:`<h3>How to read this topic</h3>
+   <p>These are not problems to solve — they are productive divergences rooted in different roles, contexts and philosophies. Each carries a root of divergence and an experiment space.</p>
+   <div class="kv">
+     <div class="row"><div class="k">1 · Capital vs network</div><div class="v">Does capital drive the field, or relationships? Root: role in the system. Experiment: map and resource relational infrastructure with the same rigor as capital.</div></div>
+     <div class="row"><div class="k">2 · Backbone vs stewardship</div><div class="v">A defined backbone coordinates vs. stewardship emerges from networks. Root: theory of change &amp; experience of power. Experiment: test single-entity, distributed and hybrid governance side by side.</div></div>
+     <div class="row"><div class="k">3 · Shared vs translatable language</div><div class="v">Build one common taxonomy vs. build translation capacity. Root: philosophy of coordination. Experiment: boundary objects and bilingual frameworks.</div></div>
+     <div class="row"><div class="k">4 · Returns vs integrity</div><div class="v">Separate financial &amp; social tracks vs. keep outcomes integrated. Root: audience &amp; timeline. Experiment: integrated logic internally with a financial translation layer.</div></div>
+     <div class="row"><div class="k">5 · Centre of the map</div><div class="v">Capital flows vs. human relationships at the core. Root: positionality. Experiment: re-draw from the local ecosystem outward.</div></div>
+     <div class="row"><div class="k">6 · Sharing power</div><div class="v">Power shifts through design vs. requires explicit redistribution. Root: context &amp; experience of extraction. Experiment: test community-accountable governance alongside fiduciary structures.</div></div>
+     <div class="row"><div class="k">7 · Practitioners</div><div class="v">Beneficiaries who receive training vs. primary contributors of knowledge. Root: epistemology. Experiment: practitioner-as-researcher programs.</div></div>
+     <div class="row"><div class="k">8 · Speed vs depth</div><div class="v">Meet the system where it is vs. build genuine alternatives. Root: risk tolerance. Experiment: run both tracks and document what each achieves.</div></div>
+     <div class="row"><div class="k">9 · Multi-capital</div><div class="v">Stay within financial language vs. map all capital forms. Root: audience. Experiment: a polycapital audit with a financial translation layer.</div></div>
+   </div>`,
+   tags:['Tensions','Power','Governance','Scale vs Depth','Positionality']},
+
+  {n:'10',level:'macro',title:'Where We Go Next',en:'Three Horizons & Call to Action',
+   sub:'Methodology, Three Horizons, Call to action, Phase 2',
+   body:`<h3>How this was built (methodology)</h3>
+   <p>Phase 1 ran Dec 2025 – Aug 2026: 15+ reports reviewed, 42 semi-structured interviews across Hawai'i, Mexico, South Africa, Japan and the Netherlands, two stakeholder workshops with 40+ participants, and iterative mapping that extracted causal variables from transcripts into two maps — the Ecosystem Role Map and the System Dynamics CLD. The process was non-linear by design: each stage reshaped the last.</p>
+   <h3>Three Horizons</h3>
+   <ul>
+     <li><b>Horizon 1 · Immediate</b> — participants leave the Summit with a shared map, one leverage point they commit to, and the first working groups formed. The field begins to see itself as a field.</li>
+     <li><b>Horizon 2 · Mid-term</b> — a critical mass across geographies and epistemic traditions uses shared maps to coordinate, reduce duplication and co-fund meso/macro infrastructure; collective efforts prototype shared governance, polycapital coordination and community-accountable vehicles.</li>
+     <li><b>Horizon 3 · Transformative</b> — systemic investing becomes the default logic for deploying capital toward systems change. New institutions, governance models and instruments make community-accountable investment the norm.</li>
+   </ul>
+   <h3>Call to action</h3>
+   <ul>
+     <li><b>Use the maps</b> — bring them into organizational strategy conversations; locate your work, find your blind spots.</li>
+     <li><b>Connect</b> — tell the team where your work sits and where you see gaps no one is filling.</li>
+     <li><b>Join the working groups</b> — the June online workshop convenes groups around the surfaced leverage points.</li>
+   </ul>
+   <h3>Phase 2: from mapping to movement</h3>
+   <p>Building on the "field commons" established in Phase 1, focus shifts to strengthening shared infrastructure and demonstrated cases — the ecosystem's most critical needs.</p>`,
+   tags:['Three Horizons','Call to Action','Methodology','Phase 2']},
+];
+
+const glossary = [
+  {t:'Systemic Investing (SI)',d:'Capital deployed through a systems lens to drive transformation — analyzing root causes, acting on leverage points, across asset classes and multi-stakeholder coalitions.',tags:['Core','Definition']},
+  {t:'Polycapital',d:'All capital types (financial, social, political, cultural, symbolic) deployed together rather than financial capital alone.',tags:['Core','Capital']},
+  {t:'Pre-scaling Trap',d:'The condition where field-building and capital-flow loops are both stuck below critical threshold, each waiting for the other.',tags:['Core','Dynamics']},
+  {t:'Financial Backbone',d:'A dedicated entity that strategically mobilizes, coordinates, and deploys financial capital for systems transformation.',tags:['Role','Meso']},
+  {t:'Local Backbone',d:'A place-based organization providing coordination infrastructure and stewardship within a local ecosystem.',tags:['Role','Meso']},
+  {t:'Capital Orchestration',d:'Strategically mobilizing and coordinating diverse capital types toward system change under a coherent theory of change.',tags:['Function','Capital']},
+  {t:'System Steward',d:'A role within local backbones that nurtures the evolution of the local ecosystem through relational coordination rather than top-down control.',tags:['Role','Meso']},
+  {t:'Field Builder',d:'Organizations growing the field itself through convening, knowledge production, coordination, and infrastructure development.',tags:['Role','Macro']},
+  {t:'Relational Weaver',d:'A catalytic actor — sensemaker, connector, trustbuilder, convenor — who makes reactions happen between actors who would not otherwise meet.',tags:['Role','Meso']},
+  {t:'Causal Loop Diagram (CLD)',d:'A map of variables and causal relationships within a system, showing reinforcing and balancing feedback loops.',tags:['Method','Dynamics']},
+  {t:'Reinforcing Loop',d:'A feedback loop that amplifies change — can be virtuous (growth) or vicious (decline).',tags:['Dynamics']},
+  {t:'Balancing Loop',d:'A feedback loop that counteracts change, tending toward equilibrium — can stabilize or constrain.',tags:['Dynamics']},
+  {t:'Leverage Point',d:'A place in the system where a small, well-targeted shift produces disproportionately large change.',tags:['Core','Dynamics']},
+  {t:'Combinatorial Effects',d:'Multiple coordinated investments producing outcomes greater than the sum of their parts.',tags:['Hallmark']},
+  {t:'Systems Washing',d:'Adopting the language of systems change while continuing business as usual — the systemic investing equivalent of greenwashing.',tags:['Risk','Dynamics']},
+  {t:'Polycrisis',d:'Multiple systemic crises — climate, food, housing — entangled and mutually amplifying.',tags:['Context']},
+  {t:'Transformational Intent',d:'An explicit intent to transform real-economy systems, rather than incremental improvement or risk-adjusted returns.',tags:['Hallmark']},
+  {t:'Multi-level Perspective',d:'Transitions framing of niche-innovations (micro), sociotechnical regime (meso), and landscape (macro).',tags:['Method','Theory']},
+];
+
+const articles = [
+  {m:'2025',dd:'12',t:'Impact Measurement in Systemic Investing: A Guide to Existing Work',src:'TransCap Initiative · Medium',tags:['EN','Measurement','Medium'],url:'https://medium.com/transformation-capital/impact-measurement-in-systemic-investing-a-guide-to-existing-work-6568826f9c0a'},
+  {m:'2025',dd:'10',t:'Financial Backbones: Capital Orchestration for Systems Transformation',src:'Catalytic Capital Consortium',tags:['EN','Backbone','Report'],url:'https://catalyticcapitalconsortium.org/research_learning/financial-backbones-capital-orchestration-for-systems-transformation/'},
+  {m:'2025',dd:'09',t:'Financial Backbones for Strategic Capital Orchestration',src:'Stanford Social Innovation Review',tags:['EN','Backbone','SSIR'],url:'https://ssir.org/articles/entry/financial-backbones-strategic-capital-orchestration'},
+  {m:'2025',dd:'09',t:'Building Financial Backbones: Lessons from the Strategic Capital Facilitation Community',src:'Prime Coalition',tags:['EN','Backbone','Practice'],url:'https://www.primecoalition.org/research/lessons-from-strategic-capital-facilitation-community'},
+  {m:'2024',dd:'08',t:'Bioregional Financing Facilities: Reimagining Finance to Regenerate Our Planet',src:'JustMoney (review)',tags:['EN','Bioregional','BioFi'],url:'https://justmoney.org/bioregional-financing-facilities-reimagining-finance-to-regenerate-our-planet/'},
+  {m:'2024',dd:'07',t:'Strategic Capital Facilitation: The Missing Role in the Systems Change Ecosystem',src:'TransCap Initiative · Medium',tags:['EN','Backbone','Medium'],url:'https://medium.com/transformation-capital/strategic-capital-facilitation-a783197d2d24'},
+  {m:'2023',dd:'12',t:'Systemic Investing for Social Change',src:'Stanford Social Innovation Review',tags:['EN','Foundational','SSIR'],url:'https://ssir.org/articles/entry/systemic_investing_for_social_change'},
+  {m:'2023',dd:'12',t:'What Impact Investing for Systemic Social Change Can Look Like',src:'Giving Compass',tags:['EN','Impact Investing'],url:'https://givingcompass.org/article/what-impact-investing-for-systemic-social-change-can-look-like'},
+  {m:'2022',dd:'08',t:'资本的血液——中国影响力投资报告 2022',src:'第一财经研究院',tags:['中文','报告','影响力投资'],url:'https://m.yicai.com/news/101521094.html'},
+  {m:'2022',dd:'08',t:'什么是影响力投资？',src:'知乎专栏',tags:['中文','科普','影响力投资'],url:'https://zhuanlan.zhihu.com/p/548450930'},
+  {m:'2019',dd:'02',t:'影响力投资：战略与行动（中文指南）',src:'洛克菲勒慈善咨询机构',tags:['中文','指南','PDF'],url:'https://www.rockpa.org/wp-content/uploads/2019/02/II-Strategy-and-Action_CN-1.pdf'},
+];
+
+const posts = [
+  {id:'p01',cat:'SIFM 概念',level:'micro',title:'你以為的投資，和系統性投資差在哪？',body:`多數人聽到「投資」，腦中浮現的畫面很接近。找一個有潛力的標的，評估報酬與風險，投入資金，然後等待回報。這套邏輯運作了上百年，我們也習慣拿它來看待幾乎所有的錢。可是當問題的規模變大、又彼此纏繞，這套邏輯就開始失靈。
+
+▋ 傳統投資的起點，落在「報酬」上
+在傳統框架裡，資本像一隻不斷尋找獵物的眼睛。哪裡有回報，它就往哪裡去。市場會自己把資源配置到最有效率的地方，這是我們從小聽到大的故事。
+這套故事在很多時候管用。可是面對氣候、糧食、住房這類問題，它開始顯得無力。因為這些問題的根，並不長在某一家公司、某一個標的裡。它們長在整個系統的結構上。你把錢投進一家做得很好的公司，系統照樣往原本的方向滑下去。
+
+▋ 系統性投資換了一個起點
+系統性投資先問的問題很單純。這個系統現在卡在哪裡？是什麼樣的因果結構，讓問題一再發生？要往哪裡去，才算真正改善？把這些看清楚之後，才回頭決定。需要什麼樣的資本，用什麼形式，在什麼時間進場。
+系統的需求決定了資本的樣貌，順序整個倒過來。看起來只是換了一個提問的位置，帶來的差別卻很深。
+
+▋ 為什麼這個順序這麼關鍵
+氣候、糧食、住房這些問題，彼此纏在一起，動一個會牽動其他。把錢丟進單一標的，常常只是把症狀往後推，有時還製造出新的麻煩。
+SIFM 訪談了四大洲、超過四十位實務工作者，從夏威夷的糧食系統，到南非的社區，到荷蘭的地景團隊。他們反覆指向同一件事。真正有效的改變，來自看懂整張因果結構，找到那個動了會擴散的位置，再讓資本流過去。
+
+▋ 一句話記住它
+傳統投資問的是「哪裡有回報」。系統性投資問的是「這個系統需要什麼」。先理解，再部署。先看見整片森林，再決定怎麼種樹。`},
+  {id:'p02',cat:'系統動力',level:'macro',title:'一個讓整個領域動彈不得的迴圈',body:`有一種卡關，看起來特別矛盾。你越想解決它，越發現自己被綁在原地。
+
+▋ 先說一個很日常的兩難
+你想蓋一座橋，連到對岸。投資人說，先讓我看到有人走過、證明這座橋有用，我才願意出錢。可是要有人走過，得先有橋。沒有橋，就沒有人走；沒有人走，就沒有資金；沒有資金，橋永遠蓋不起來。這個迴圈聽起來像繞口令，卻是系統性投資領域真實的處境。
+
+▋ 這個領域正卡在同一個迴圈裡
+要吸引資源，需要被驗證過的案例，需要看得見的成效。要產生這些案例，又需要那些還沒被建起來的基礎設施。協調的機制、共同的語言、能累積學習的平台。
+SIFM 把這個狀態叫做「前規模化陷阱」。領域建設的迴圈，和資本流動的迴圈，互相依賴，卻都停在臨界點以下。兩邊都在等對方先動，於是誰都動不了。更麻煩的是，這個陷阱不容易被看見。從單一組織的位置往外看，你只會覺得「怎麼募資這麼難」「怎麼一直找不到好案例」。你看不到，整個領域其實困在同一個結構裡。
+
+▋ 為什麼「更努力」沒辦法解開它
+很多人的直覺反應是，那就更用力募資、更用力做案例。可是當卡點長在迴圈本身，把每一個環節各自加大力氣，迴圈還是會把你拉回原地。真正能鬆動它的，在於改變資金流動的方式。
+
+▋ 鬆動它的那一步
+讓更有彈性、更願意承擔風險的資金，先流向協調與連結這一層。這一層常常最沒有聲量，最容易被跳過，卻撐起整個領域的重量。
+先把土壤養好，根系接起來，樹才長得起來。一片森林的命運，從來不在某一棵樹身上。`},
+  {id:'p03',cat:'名詞解釋',level:'micro',title:'只談錢，可能談不到重點',body:`我們談投資，習慣只盯著一個東西看。財務數字。報酬率、風險值、現金流。這些當然重要。可是在系統轉型裡，光看這些，常常會錯過真正卡住一切的地方。
+
+▋ 真正讓專案停擺的，往往不在錢上
+想像一個生物區域的再生計畫。帳上的資金很充足，團隊也很強。可是它推不動。為什麼？
+因為當地的法規還沒鬆動，缺少推動改變的政治力量。因為社區還不信任這群外來的人，少了願意一起做的社會基礎。因為這件事在外界眼中還不夠正當，募不到下一輪的支持。在這裡，問題不在錢。讓專案停住的，來自別種資本。
+
+▋ Polycapital：把資本看成一個家族
+SIFM 用「多元資本」這個概念來提醒我們，資本從來不只一種。它至少有四種樣貌。
+【經濟資本】補助、債權、股權、擔保，這些大家最熟悉的錢。
+【社會資本】信任與關係、網絡與聯盟、把人聚在一起的召集能力。
+【文化資本】在地知識、研究與框架、實務工作者多年累積的專業。
+【符號資本】正當性與公信力、敘事的力量、政治上的權威。
+這四種資本，常常握著決定成敗的關鍵，而且彼此會互相轉換。一段深厚的信任，可能換來政策的鬆動；一個有力的敘事，可能吸引來新的資金。
+
+▋ 為什麼這對實務很重要
+如果你只盤點得出帳上有多少錢，卻說不清楚自己缺哪一種非財務資本，你很可能正走向一個帳面健康、實際上推不動的計畫。
+試著替你手上的專案做一次「多元資本盤點」。把錢、信任、敘事、正當性攤開來一起看。少了哪一塊，整個結構都會慢慢鬆掉。`},
+  {id:'p04',cat:'角色 / 案例',level:'meso',title:'系統轉型裡，誰來統籌那些四散的資本？',body:`一個大型的系統改變，需要的資本不只一種，而且要同時到位。補助打頭陣承擔最高風險，債權與股權接力，擔保和保險在旁邊兜底。聽起來很合理。問題是，現實裡這些錢幾乎不會自己排好隊。
+
+▋ 各有各的邏輯，於是各走各的
+這些資本分屬不同機構。基金會看的是影響力，創投看的是成長，銀行看的是還款，政府看的是政策目標。各有各的時程、各有各的語言、各有各的風險胃納。
+結果就是，每一筆錢都在等別人先動，或者各自投進自己看得懂的地方。沒有人站在中間，把它們編織成一套對準系統需求的整體策略。這個位置，在很多生態系裡其實一直空著。
+
+▋ 財務骨幹：補上那個空著的位置
+SIFM 把這個角色叫做「財務骨幹」。它專門做一件事。策略性地動員、協調、部署金融資本，讓不同來源的錢能在同一套轉型理論底下協作。
+它做的工作很細。盤點一個系統現在缺哪一種資本，設計能讓不同風險偏好的資金共存的結構，召集投資聯盟並在成員之間翻譯彼此的語言，再持續追蹤、衡量、調整。它和傳統的基金管理不一樣，也和單純的顧問不同。它站在系統協調與金融部署的交叉點上，過去幾乎沒有人專職扮演。
+
+▋ 為什麼這件事這麼急
+SIFM 的研究估計，這個領域還需要四到五個新的財務骨幹，才足以累積出能被看見、能被研究的「組合效應」。也就是多筆協調投資真的產生了大於各自加總的成果。
+沒有這些骨幹，再多的單一專案也只是散落的點。資本對不準系統，學習也累積不起來。先把骨幹建起來，後面的循環才有機會轉動。`},
+  {id:'p05',cat:'名詞解釋',level:'meso',title:'什麼是「資本編排」？一個正在被需要的角色',body:`先想像一個畫面。一場大型的交響演出，台上有弦樂、管樂、打擊，每一組樂手都是高手。可是如果少了指揮，會發生什麼事？各部會搶拍、會走音、會越來越快，最後整首曲子散成一團噪音。系統轉型裡的資本，常常就處在這種「高手很多、卻沒有指揮」的狀態。
+
+▋ 資本編排做的，很接近指揮
+「資本編排」這個詞，描述的工作很接近指揮。它在一套清楚的轉型理論底下，把不同類型、不同來源、不同風險偏好的資本協調起來，讓它們朝同一個方向走、在對的時間進場。
+補助什麼時候該先進去承擔風險，股權什麼時候接手放大規模，擔保怎麼降低後面資金的疑慮。這些決定，需要有人從整個系統的角度統一編排，否則每一筆錢只會各自為政。
+
+▋ 為什麼系統改變特別需要它
+系統改變牽涉的參與者太多，沒有任何一個人手裡握著所有的槓桿。投資人、企業、中介機構、社區、政府，每一方都只看得到自己那一段。
+少了編排，會發生兩件事。一是重複，大家不約而同投進同一個看得懂的地方。二是抵消，彼此的行動互相拉扯，力量在中間被磨掉。編排者要做的，就是讓這些分散的力量對上同一個拍子。
+
+▋ 它和傳統的「投資經理」差在哪
+傳統的投資經理，多半在一個被指定的資產類別裡，把錢配置到最好的標的。資本編排者站得更高一層。他關心的，是整個系統的需求，不同資本之間怎麼接力，以及這套組合能不能真的撼動結構。
+把資本當成一首要合奏的曲子，讓大家對上同一個拍子。能不能找到、養出足夠多的「指揮」，會決定這個領域走得多遠。`},
+  {id:'p06',cat:'SIFM 概念',level:'macro',title:'一座森林，不會因為多種幾棵樹就變得茂盛',body:`我們很習慣把目光放在看得見的成果上。一個亮眼的專案，一筆漂亮的投資，一間剛募到資的新創公司。這些東西好衡量、好報告、好拍照。於是大部分的資源、注意力和掌聲，都流向它們。這些都是森林裡的樹。問題是，森林能不能活下來，從來不只看樹。
+
+▋ 真正決定森林命運的，在地底下
+一片健康的森林，靠的是地表下你看不見的東西。肥沃的土壤，相連的根系，還有在根與根之間傳遞養分、傳遞訊息的菌絲網路。
+菌絲網路會把養分從資源充足的地方，送到需要的地方。一棵樹生病了，鄰近的樹會透過這張地下的網互相支援。把森林撐起來的，往往來自這套沒人看見的連結。系統性投資的世界，結構一模一樣。
+
+▋ 那些最關鍵的，往往最沒人投資
+協調的機制、跨組織的信任、共同學習的平台、把不同行動者接起來的關係。這些，正好對應這個領域的根系與菌絲。
+弔詭的是，它們最容易被跳過。因為出資者偏好投進看得見的樹，偏好能掛上名字的單一專案，至於那看不見、難以衡量的土壤，常常被略過。SIFM 把這個現象講得很直接。我們持續在灌溉幾棵明星樹，卻讓整片林子賴以為生的根系，長期處在缺水的狀態。
+
+▋ 換一個視角來分配資源
+下次在評估一個倡議的時候，試著不只問「這棵樹長得好不好」，多問一句「這片土壤健不健康」。
+只灌溉幾棵明星樹，森林還是會慢慢枯掉。把養分送到根系，整片林子才會一起長起來。一座森林的繁盛，藏在我們最常忽略的地方。`},
+  {id:'p07',cat:'名詞解釋',level:'meso',title:'找到那個「動一下，整個系統都會晃」的位置',body:`系統思考裡有一個概念，第一次聽到會覺得有點不可思議。它叫槓桿點。意思是，系統裡存在某些特別的位置，只要在那裡做一點精準的調整，就能帶來不成比例的大改變。
+
+▋ 我們花最多力氣的地方，往往槓桿最小
+這是最弔詭的部分。大多數人、大多數組織，每天忙得團團轉的事情，其實槓桿都很低。我們忙著補破洞、忙著救眼前的火、忙著回應最吵的那個聲音。
+這些事看起來很急、很重要，做完也很有成就感。可是它們很少改變系統本身的運作方式。火滅了，下次還會在同一個地方燒起來。因為我們一直在處理症狀，很少退一步問：這個迴圈到底被什麼驅動？卡點到底在哪裡？
+
+▋ 槓桿點藏在結構裡，不在表面
+真正的槓桿點，常常藏在你一開始看不到的地方。它可能是一條規則、一個衡量指標、一個資訊有沒有流通的節點、一群人之間信不信任彼此。
+這些東西沒有單一專案那麼亮眼，動起來也比較慢。可是一旦撥動了它，整個系統會跟著重新排列。
+
+▋ SIFM 的系統圖在做的事
+SIFM 把整個領域的因果結構攤開成一張圖，標出哪些位置一旦啟動，會牽動最多的連鎖反應。那些用紅色標記的點，就是潛在的槓桿點，全圖辨識出二十三個。
+它們之中，有「投資人心智的轉變」，有「能驗證系統成果的衡量基礎設施」，有「挑戰由北方主導的知識架構」。每一個動起來，都會擴散到整張圖。
+
+▋ 一個可以帶走的習慣
+與其到處用力，先停下來看清楚力氣該往哪裡放。問題很少出在我們不夠努力。更多時候，我們只是把力氣，放錯了位置。`},
+  {id:'p08',cat:'系統動力',level:'meso',title:'當「系統改變」變成一種好聽的包裝',body:`一個概念一旦紅了，會發生一件幾乎可以預測的事。它會開始吸引一些人，這些人學會了詞彙，學會了話術，卻沒有接上背後的實質。
+
+▋ 影響力投資走過的那條路
+這一點，影響力投資已經親身示範過一次。當「影響力」變成熱門的標籤，語言跑得比實作快太多。許多投資掛上了影響力的名號，做的事情和過去並沒有不同。
+於是「漂綠」「漂影響力」這些詞出現了。市場開始懷疑，到底哪些是真的，哪些只是換了包裝。信任一旦崩了，就很難重建。整個領域的元氣，到現在都還沒完全恢復。系統性投資，現在正站在同樣的門口。
+
+▋ 系統漂洗：藏在表面成功底下的危機
+SIFM 把這個風險叫做「系統漂洗」。意思是把系統改變的語言掛在嘴上，骨子裡照舊運作。報告寫得很漂亮，簡報講得很動人，實際的資本流向和行為模式，卻一點都沒變。
+更麻煩的是，這件事的動力來自結構，不只是個別人的品格問題。資本有限，競爭激烈，於是大家有誇大成效的誘因。機構的獎勵制度偏好廣度勝過深度。傳統的衡量框架根本量不出系統性的成果，於是也驗證不了誰真誰假。
+
+▋ 怎麼擋住它
+光靠呼籲「請大家真誠一點」沒有用。需要一套能驗證真假的機制，由實務工作者來把關，為「突現」而設計，盡量避開形式上的合規。
+這套機制現在還不存在。可是這個領域，已經承擔不起再一次的信任崩盤。趁還來得及，把品質的底線守住，會比事後補救容易得多。`},
+  {id:'p09',cat:'領域共識',level:'macro',title:'為什麼大家都同意，卻還是動不了？',body:`在系統性投資的圈子裡，有一件事幾乎所有人都會點頭。不論你問投資人、學者、還是在地的實務工作者，答案都一樣。證據太少了。
+
+▋ 概念跑在前面，證據落在後面
+這個領域的思想很豐富。框架一個接一個，理論一層疊一層。可是如果你問：「能不能給我一個具體的案例，證明多筆協調的投資，真的產生了大於各自加總的成果？」這樣的案例少得可憐。
+SIFM 把這叫做「組合效應」的缺口。它幾乎就是整個領域的核心瓶頸。沒有這些案例，投資人就缺少判斷的依據；缺少依據，再大的資金池也不會動；資金不動，就更難做出新的案例。又是一個互相卡住的迴圈。
+
+▋ 問題還有更深的一層：什麼才算證據
+很多人預設，證據就等於學術論文、量化指標、漂亮的數字。可是系統改變裡，最珍貴的知識，常常長在這些格式之外。
+實務工作者多年累積的判斷。社區自己產生的數據。那些在關係裡流動、卻從來進不了報告的知識。如果證據的定義只認得學術案例，就會把這個領域最豐富的礦脈整個排除在外。所以打開證據的定義，本身就是一件結構性的工作。
+
+▋ 那實務上能做什麼
+把實務工作者當成研究的夥伴，別只把他們當成被研究、被培訓的對象。設計能容納質性經驗、能聽見社區聲音的衡量方式。讓那些「說不清楚卻很真實」的關係知識，有機會被記錄、被看見。
+投資人看不到證據，再多的資金也只會停在原地。先把證據補上，後面整條循環才轉得起來。`},
+  {id:'p10',cat:'領域共識',level:'macro',title:'當整個領域只用一種世界觀在看事情',body:`如果你翻開系統性投資的框架、指標、案例、語言，會發現一件事。它們絕大多數，來自北方世界。歐洲、北美的學術機構、智庫、基金會。這無關誰的惡意，可是它帶來一個很深的結構性盲點。
+
+▋ 盲點怎麼運作
+當所有的標準都由一邊制定，另一邊的努力，就會被拿去對照這套標準，於是被打了折扣。南方既有的實踐，明明扎根很深，卻因為不符合北方熟悉的格式，被看成「還不夠成熟」。在地的知識，進不了主流的視野。
+這會形成一個自我強化的循環。證據的多樣性越來越窄，南方的正當性越來越弱，在地的參與也越來越低。標準越單一，就越看不見別的可能。
+
+▋ 為什麼「多邀請幾個人」還不夠
+很多人把這當成一個邀請的問題。下次多找幾位南方的夥伴進來就好。可是真正要動的，藏在更底層。誰在設計框架？用誰的證據標準？用誰對「成功」的定義？這些才是真正決定誰被聽見、誰被排除的地方。如果只是把人請進一個別人已經定好規則的房間，結構並沒有改變。
+
+▋ 這對領域的影響有多大
+那些最懂這些系統的社區，往往握有最深的知識。生態守護的傳統、關係治理的模式、跨世代的價值觀。這些養分，恰恰是系統改變最需要的，卻常常被整個架構排除在外。
+SIFM 把這件事講得很重。看得太窄，這個領域承載不起它自己想推動的轉型。一個想改變世界的領域，得先願意改變自己看世界的方式。`},
+  {id:'p11',cat:'名詞解釋',level:'meso',title:'因果回路圖，到底在畫什麼？',body:`第一次看到 SIFM 的系統圖，很多人的反應都一樣。密密麻麻的箭頭、繞來繞去的迴圈，看起來像一張很難的工程圖。先別被嚇到。它的語言其實很單純，學會幾個符號，你就能讀懂大半。
+
+▋ 五個基本符號
+【變量】系統裡會隨時間升降的東西。像「投資人信心」「領域信任」「證據基礎」。把它想成可以變多變少的水位。
+【實線箭頭，代表正向】兩個變量同方向走。一個變多，另一個跟著變多。投資人信心上升，資本流動跟著上升。
+【虛線箭頭，代表反向】兩個變量反方向走。一個變多，另一個反而變少。短期壓力上升，長期投資的空間就下降。
+【R 增強迴路】會放大變化的迴圈。它可能帶來良性的成長螺旋，也可能帶來惡性的衰退螺旋。一旦啟動，就會往同一個方向加速，直到有別的力量把它平衡掉。
+【B 平衡迴路】會抵銷變化的迴圈。它讓系統趨向某種穩定。這種穩定可能很健康，也可能把系統困在一個不健康的狀態裡，像一道看不見的天花板。
+
+▋ 怎麼讀一條故事線
+你不需要一次看懂整張圖。SIFM 把它拆成九條「故事線」，每一條只追蹤一個迴圈，講一個關於這個領域怎麼運作的小故事。證據怎麼帶動資本，信任怎麼長出來，系統漂洗怎麼悄悄侵蝕信譽。把每一條當成故事來讀，先別急著把它當技術圖來解。
+
+▋ 讀懂之後，你會看到什麼
+那些用紅色標記的位置，對應的就是槓桿點。看懂一個迴圈怎麼跑、被什麼驅動，你自然會知道，力氣該往哪裡放才划算。一張好的系統圖，不會給你答案。它真正給你的，是一雙看得見結構的眼睛。`},
+  {id:'p12',cat:'領域共識',level:'macro',title:'為什麼有了工具，資本還是動不了？',body:`我們很容易以為，一件事推不動，是因為缺工具。系統性投資卡關，那就再設計幾個更聰明的金融工具吧。聽起來很合理。可是 SIFM 的訪談指向一個更不舒服的答案。
+
+▋ 最深的障礙，藏在腦袋裡
+真正擋住資本的，往往來自投資人腦中的思考慣性。工具的缺乏，反而是其次。這套慣性有三個常見的樣子。
+【短期主義】我們的注意力天生被眼前的回報吸引。季報、年度考核、KPI，整套制度又把這種傾向放大。系統轉型的時間尺度是十年起跳，季度的眼睛根本看不到那麼遠。
+【被狹義解讀的信託責任】很多機構投資人真心相信，自己的責任就是在熟悉的時間範圍內，把財務回報最大化。這套解讀，直接把以地方為起點、社區治理、突現型的結構擋在門外。
+【把系統性風險當成別人家的事】氣候、生態崩壞這些風險，被當成「外部性」，被推到資產負債表之外。可是當整個生態系的健康下滑，市場利率的回報，可能根本和再生的結果無法相容。
+
+▋ 為什麼光做工具不夠
+這三層慣性疊在一起，把資本鎖在一套大家其實心知肚明、卻仍在運作的失靈模式裡。你給這樣的投資人再多新工具，他還是會用舊的眼睛去使用它。
+心智的轉變，很難靠一場簡報或一份報告達成。它更接近一種關係性的經驗。讓投資人實際走進現場，親眼看見系統改變怎麼發生，親耳聽見實務工作者怎麼描述風險。
+
+▋ 真正要鬆動的東西
+最深的槓桿點，在於人們理解風險、時間和價值的方式。SIFM 把這稱為「投資人心智的轉變」，而且強調，這個轉變高度依賴人與人之間的真實接觸，很難只靠資訊傳遞達成。
+工具當然要做。可是如果不一起鬆動腦袋裡那套舊框架，再好的工具，也只會被拿去服務舊的邏輯。`},
+  {id:'p13',cat:'SIFM 概念',level:'meso',title:'系統圖裡少了一群人：讓反應發生的「酶」',body:`SIFM 的系統圖，畫出了這個領域裡的各種流動。信任、學習、協作、資本，怎麼在不同的角色之間移動、累積、互相影響。乍看之下相當完整。可是在工作坊裡，有一個回饋點出了它的破口。
+
+▋ 地圖畫了反應，卻漏了催化反應的人
+有人用了一個很精準的比喻。這張圖捕捉到了這個領域的「生物化學」，各種物質怎麼流動、怎麼反應。可是它漏掉了「酶」。也就是那些讓反應真正發生的催化者。
+在化學裡，很多反應如果沒有酶，理論上會發生，實際上卻慢到等於不會發生。系統改變也一樣。再好的結構設計，如果少了那群把人接起來、把信任養出來的人，反應就停在原地。
+
+▋ 誰是那群「酶」
+他們的職稱很模糊。催化者、編織者、召集人、關係的中介。他們做的事，常常不會出現在任何一份成果報告裡。
+他們把原本不會相遇的人，介紹給彼此。他們在一場又一場看似沒有產出的對話裡，把信任一點一點累積起來。他們在不同陣營之間翻譯，讓彼此聽得懂對方的語言。他們在計畫卡住、關係緊張的時候，默默地修補。
+
+▋ 為什麼我們總是低估它
+因為這件事不會因為結構畫得好，就自動長出來。它需要有意識的投入、夠成熟的人，以及好幾年的陪伴。這些都很難量化，很難寫進 KPI，也很難在募資簡報裡說清楚。
+於是它一再被假設成「自然會發生」的東西。可是 SIFM 的研究提醒我們，關係從來不會自己發生。它每一次都得有人，真實地去促成。下次在盤點一個倡議的時候，記得問一句：這裡的「酶」，是誰？我們有沒有好好餵養他們？`},
+  {id:'p14',cat:'SIFM 概念',level:'micro',title:'把敘事當成行銷的附屬品，可能小看了它',body:`在大多數的投資框架裡，敘事被放在很後面的位置。做完了分析、設計好了工具、跑完了財務模型，最後才輪到它。它被當成包裝，被當成對外溝通的收尾。聽起來理所當然，可是 SIFM 的研究，給了它一個重得多的位置。
+
+▋ 敘事其實在做結構性的工作
+一個有力量的系統改變故事，會同時做好幾件事，而且每一件都很實在。
+它改變投資人的心智，讓抽象的系統邏輯，變成他願意相信的東西。它累積政治意願，讓決策者願意為長期的改變承擔短期的成本。它吸引新的實務工作者，讓更多有能力的人，願意投入這個又慢又難的領域。它撐住社區的參與，讓人們在漫長到看不到盡頭的轉型裡，還願意一起走下去。這些工作，遠遠超出行銷部門的範圍。它們撐起整個系統的運轉，本身就是一種基礎設施。
+
+▋ 為什麼長期轉型特別需要敘事
+系統轉型的時間尺度很長，常常長到超過任何一個基金的週期。在這麼長的時間裡，光靠數據，撐不住一個團隊的信念，也撐不住一群人的耐心。
+人是靠故事在記憶、在行動、在堅持的。當數字暫時看不出成效，能讓大家不放棄的，往往是一個夠有力量的故事。
+
+▋ 一個失衡，值得我們重新看待
+SIFM 觀察到一個現象。這個領域在分析工具上投入了大量資源，在敘事能力上卻投入得太少。我們很擅長畫圖、建模、做指標，卻很少認真地問：我們到底在說一個什麼樣的故事？這個故事夠不夠有力量，能不能讓人願意留下來？
+也許，是時候把一部分力氣，從工具那一端，挪回到敘事這一端了。`},
+  {id:'p15',cat:'角色 / 案例',level:'micro',title:'好的系統投資，從地方長出來',body:`有一種做法，在這個領域非常常見。先在機構端，由專家把方案設計得漂漂亮亮，拿去給董事會或出資者核准，然後再帶著這套核准過的方案，去找一個地方落地。流程很順，效率很高。可是這條路，常常把最該參與的人，排到了最後。
+
+▋ 當社區變成「執行的對象」
+按照這個順序，等方案抵達地方的時候，重要的決定其實都已經做完了。要解決什麼問題、用什麼方式衡量成功、誰來治理、錢怎麼分，這些都在遠方的會議室裡定案了。
+社區於是從「共同設計者」，被降格成「執行的對象」。SIFM 觀察到一個自我強化的模式。為了符合機構的期待，計畫採用標準化的指標、熟悉的基金結構、傳統的風險框架，於是慢慢把那些讓它與眾不同的在地相關性，一點一點磨掉。最該被服務的社區，反而最先被排除。
+
+▋ 換一個起點：以地方為起點
+SIFM 把另一條路叫做「以地方為起點的設計」。在訪談裡，那些扎實的在地骨幹，有一個共同點。他們的協調、守護、信任，全都從既有的關係裡長出來，沒辦法靠空運送進去。
+像 Kwaxala、Hawai'i Investment Ready 這樣的實踐，都選擇先蹲在地方，先把關係建起來、把社區的現實聽清楚，再回頭談資本和協調怎麼進來。順序倒過來，結果也跟著不一樣。
+
+▋ 這需要不一樣的工具
+要做到這件事，光有意願不夠。你需要能容納非標準治理的投資工具。能寫進社區否決權的結構，能承認原住民治理權威的安排，能接受「決定權留在地方」的設計。
+一個真正扎根的計畫，會從地方慢慢長出來，沒辦法空降。它走得比較慢，可是它撐得比較久。`},
+  {id:'p16',cat:'願景行動',level:'macro',title:'從看見問題，到一起把它改掉',body:`SIFM 從來不打算停在一張漂亮的地圖。畫出整個領域的角色、動力、張力，只是第一步。它真正想推動的，更像一場跨越好幾年的接力。整個過程，被拆成三個地平線。
+
+▋ 近期：讓這個領域開始看見自己
+在峰會上，每一位參與者都帶走一張共享的地圖。他們在上面找到自己的位置，看清楚自己和別人的工作怎麼連在一起，然後鎖定一個願意投入的槓桿點。第一批工作小組，就圍繞著當場浮現、最關鍵的那些動力成形。
+這一步的目標很單純。讓一個原本各做各的領域，第一次把自己當成「一個領域」來看待。
+
+▋ 中期：從各自努力，走向共同行動
+接下來，一群跨地域、跨知識傳統的行動者，開始用同一張地圖協調彼此。減少重複，補上缺口，然後一起出資，去建那些單一組織怎麼努力都建不起來的基礎設施。
+更重要的是，他們開始在實踐裡，把整套理論真的做出來。共享的治理模式、多元資本的協調、對社區負責的投資工具。這些原型，往往就是這個領域最缺、最需要拿出來的「證據」。
+
+▋ 長期：讓它變成預設，而非例外
+最遠的那個地平線，是系統性投資慢慢成為部署資本的預設邏輯。它不再停留在少數人的小眾實驗，而走向一種被廣泛採用的方式。新的制度、治理模式和工具，讓對社區負責的投資變成常態。資本流到最需要的地方，不同的行動者扮演各自卻彼此協調的角色，信任和證據隨著時間慢慢累積。
+
+▋ 這條路怎麼走得下去
+靠的是持續的使用、被挑戰，和共同演化。一張地圖的價值，不會在它被畫完的那一刻就定下來。它會在被很多人反覆使用、反覆修改之後，才慢慢長出來。看見問題只是起點。一起把它改掉，才是這整件事真正的意義。`},
+];
+
+/* ============== RENDER ============== */
+const $ = s=>document.querySelector(s);
+const $$ = s=>document.querySelectorAll(s);
+const lvTag = lv=>`<span class="lvtag ${LV[lv][0]}">${LV[lv][1]}</span>`;
+
+function renderHome(){
+  ['micro','meso','macro'].forEach(lv=>{
+    const box = document.querySelector(`.chips[data-level="${lv}"]`);
+    box.innerHTML = chapters.filter(c=>c.level===lv)
+      .map(c=>`<button onclick="openChapter('${c.n}')">${c.n} · ${c.title}</button>`).join('');
+  });
+  $('#homeToc').innerHTML = chapters.map(c=>`
+    <button class="toc-item" onclick="openChapter('${c.n}')">
+      <span class="num">T${c.n}</span>
+      <span><span class="nm">${c.title}</span><div class="meta">${c.en}</div>${lvTag(c.level)}</span>
+    </button>`).join('');
+}
+
+function renderKbNav(){
+  $('#kbNav').innerHTML = `<div class="navlabel">TOPICS · 01–10</div>`+chapters.map(c=>`
+    <div class="chap">
+      <button data-cn="${c.n}" onclick="openChapter('${c.n}')"><span class="cn">T${c.n}</span>${c.title}</button>
+      <div class="subs" id="subs-${c.n}">
+        ${c.sub.split(',').map(s=>s.trim()).filter(Boolean).map((s,i)=>`<button onclick="gotoSub('${c.n}',${i})">${s}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function buildReader(c){
+  return `<div class="crumb">KNOWLEDGE BASE / TOPIC ${c.n} / ${LV[c.level][1]}</div>
+    <h2>${c.title}</h2>
+    <p class="sub">${c.en}</p>
+    <div>${c.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div>
+    <div style="margin-top:18px">${c.body}</div>`;
+}
+function openChapter(n){
+  showTab('kb');
+  const c = chapters.find(x=>x.n===n);
+  $$('#kbNav .chap > button').forEach(b=>b.classList.toggle('open', b.dataset.cn===n));
+  $$('#kbNav .subs').forEach(s=>s.classList.remove('show'));
+  $('#subs-'+n)?.classList.add('show');
+  $('#reader').innerHTML = buildReader(c);
+  $('#reader').scrollIntoView({block:'nearest'});
+}
+function gotoSub(n,i){
+  openChapter(n);
+  const h3s = $('#reader').querySelectorAll('h3');
+  if(h3s[i]) h3s[i].scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+let glossFilter='All';
+function glossTags(){return ['All',...new Set(glossary.flatMap(g=>g.tags))];}
+function renderGloss(q=''){
+  $('#glossFilters').innerHTML = `<span class="flabel">TAGS</span>`+glossTags().map(t=>
+    `<button class="chip ${t===glossFilter?'on':''}" onclick="setGloss('${t}')">${t}</button>`).join('');
+  const list = glossary.filter(g=>
+    (glossFilter==='All'||g.tags.includes(glossFilter)) &&
+    (g.t.toLowerCase().includes(q)||g.d.toLowerCase().includes(q)));
+  $('#glossGrid').innerHTML = list.length? list.map(g=>`
+    <div class="gcard"><h4>${g.t}</h4><div class="def">${g.d}</div>
+    <div class="tags">${g.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('')
+    : `<p class="empty">No matching terms.</p>`;
+}
+function setGloss(t){glossFilter=t;renderGloss();}
+
+let artFilter='All';
+let artStatus='All';
+const inDB = new Set(); // every article starts Pending; team curates via Add/Remove
+function artTags(){return ['All',...new Set(articles.flatMap(a=>a.tags))];}
+function renderArt(){
+  $('#artFilters').innerHTML = `<span class="flabel">SOURCE / TAG</span>`+artTags().map(t=>
+    `<button class="chip ${t===artFilter?'on':''}" onclick="setArt('${t}')">${t}</button>`).join('');
+  const total=articles.length, added=articles.filter(a=>inDB.has(a.url)).length;
+  $('#artStatus').innerHTML = `<span class="flabel">STATUS</span>`+['All','In Database','Pending'].map(k=>
+    `<button class="chip ${k===artStatus?'on':''}" onclick="setArtStatus('${k}')">${k}</button>`).join('')
+    +`<span class="dbcounter">${added} / ${total} in database</span>`;
+  let list = articles.filter(a=>artFilter==='All'||a.tags.includes(artFilter));
+  list = list.filter(a=> artStatus==='All' || (artStatus==='In Database' ? inDB.has(a.url) : !inDB.has(a.url)));
+  const years=[...new Set(list.map(a=>a.m))];
+  const M={'01':'JAN','02':'FEB','03':'MAR','04':'APR','05':'MAY','06':'JUN','07':'JUL','08':'AUG','09':'SEP','10':'OCT','11':'NOV','12':'DEC'};
+  if(!list.length){$('#artList').innerHTML=`<p class="empty">No articles match this filter.</p>`;return;}
+  $('#artList').innerHTML = years.map(y=>`
+    <h3 style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--clay);margin:22px 0 10px">${y}</h3>
+    ${list.filter(a=>a.m===y).map(a=>{const isIn=inDB.has(a.url);return `
+      <div class="arow ${isIn?'is-in':''}">
+        <div class="date"><b>${M[a.dd]}</b>${a.m}</div>
+        <div class="body"><h4>${a.t}<span class="statusbadge ${isIn?'in':'pending'}">${isIn?'\u25cf IN DATABASE':'\u25cb PENDING REVIEW'}</span></h4><div class="src">${a.src}</div>
+          <div class="tags">${a.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+        <div class="actions">
+          <button class="go" onclick="window.open('${a.url}','_blank')">Source \u2197</button>
+          <button class="dbtoggle add ${isIn?'muted':''}" onclick="setDB('${a.url}',true)">${isIn?'✓ Added':'Add to DB'}</button>
+          <button class="dbtoggle remove ${isIn?'':'muted'}" onclick="setDB('${a.url}',false)">Remove</button>
+        </div>
+      </div>`;}).join('')}`).join('');
+}
+function setArt(t){artFilter=t;renderArt();}
+function setArtStatus(s){artStatus=s;renderArt();}
+function toggleDB(url){ if(inDB.has(url)) inDB.delete(url); else inDB.add(url); renderArt(); }
+function setDB(url,add){ if(add) inDB.add(url); else inDB.delete(url); renderArt(); }
+// ---- Scheduled-crawl simulation (real scheduling requires a backend) ----
+const crawlPool=[
+  {m:'2026',dd:'03',t:'Bioregional Financing Facility — Regenerate Cascadia',src:'Regenerate Cascadia',tags:['EN','Bioregional','Case Study'],url:'https://regeneratecascadia.org/biofi/financing-facility/'},
+  {m:'2025',dd:'02',t:'Social Innovation and the Journey to Transformation (SSIR series)',src:'Skoll Foundation',tags:['EN','Systems Change','SSIR'],url:'https://skoll.org/magazine/introducing-social-innovation-and-the-journey-to-transformation-a-series-in-the-stanford-social-innovation-review/'},
+  {m:'2024',dd:'11',t:'Growing New Ways of Seeing and Being in Place Through Bioregional Finance',src:'Culture Hack Labs',tags:['EN','Bioregional','Narrative'],url:'https://www.culturehack.io/issues/issue-07-beyond-the-carbon-fixation-pathways-to-regenerative-futures/growing-new-ways-of-seeing-and-being-in-place-through-bioregional-finance/'}
+];
+function nextBiweeklyMonday(){
+  const anchor=new Date('2026-06-29T09:00:00'); // an anchor crawl-Monday
+  const now=new Date(); const period=14*864e5; let d=new Date(anchor);
+  while(d<now) d=new Date(d.getTime()+period);
+  return d;
+}
+function fmtD(d){return d.toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'});}
+function renderCrawl(){const el=document.getElementById('crawlNext'); if(el) el.textContent=fmtD(nextBiweeklyMonday())+' (Mon)';}
+function simulateCrawl(){
+  const fresh=crawlPool.filter(c=>!articles.some(a=>a.url===c.url));
+  const msg=document.getElementById('crawlMsg');
+  if(!fresh.length){ if(msg) msg.innerHTML='<b>No new articles found this run.</b> All discovered links are already in the list.'; return; }
+  fresh.forEach(c=>articles.push(c));
+  INDEX=buildIndex();
+  artStatus='Pending'; renderArt();
+  document.getElementById('crawlLast').textContent=new Date().toLocaleString('en-CA');
+  if(msg) msg.innerHTML='<b>Found '+fresh.length+' new article(s)</b> \u2192 added to the <b>Pending</b> queue for review.';
+}
+
+let postCat='All', postStatus='All';
+const published = new Set();
+function postCats(){return ['All',...new Set(posts.map(p=>p.cat))];}
+function renderPosts(){
+  $('#postCat').innerHTML = `<span class="flabel">CATEGORY</span>`+postCats().map(c=>`<button class="chip ${c===postCat?'on':''}" onclick="setPostCat('${c}')">${c}</button>`).join('');
+  const pub=posts.filter(p=>published.has(p.id)).length;
+  $('#postStatus').innerHTML = `<span class="flabel">STATUS</span>`+['All','Published','Draft'].map(k=>`<button class="chip ${k===postStatus?'on':''}" onclick="setPostStatus('${k}')">${k}</button>`).join('')+`<span class="dbcounter">${pub} / ${posts.length} published</span>`;
+  let list=posts.filter(p=>postCat==='All'||p.cat===postCat);
+  list=list.filter(p=> postStatus==='All' || (postStatus==='Published'?published.has(p.id):!published.has(p.id)));
+  if(!list.length){$('#postList').innerHTML=`<p class="empty">No posts match this filter.</p>`;return;}
+  $('#postList').innerHTML=list.map(p=>{const isPub=published.has(p.id);return `
+    <div class="pcard ${isPub?'published':''}">
+      <div class="phead">
+        <span class="pcat ${LV[p.level][0]}">${p.cat}</span>
+        <span class="pstatus ${isPub?'pub':'draft'}">${isPub?'● PUBLISHED':'○ DRAFT'}</span>
+        <button class="pexpand" onclick="togglePost('${p.id}')">展開 / 收合</button>
+      </div>
+      <div class="ptitle" onclick="togglePost('${p.id}')">${p.title}</div>
+      <div class="pbody" id="pb-${p.id}">${p.body}</div>
+      <div class="pfoot">
+        <button class="pbtn copy" onclick="copyPost(this,'${p.id}')">Copy text</button>
+        <button class="pubtoggle ${isPub?'pub':'draft'}" title="點一下可切換發佈狀態" onclick="togglePub('${p.id}')">${isPub?'✓ Published':'Mark as Published'}</button>
+      </div>
+    </div>`;}).join('');
+}
+function setPostCat(c){postCat=c;renderPosts();}
+function setPostStatus(v){postStatus=v;renderPosts();}
+function togglePost(id){const el=document.getElementById('pb-'+id); if(el) el.classList.toggle('open');}
+function togglePub(id){ if(published.has(id)) published.delete(id); else published.add(id); renderPosts(); }
+function copyPost(btn,id){const p=posts.find(x=>x.id===id); if(!p)return; navigator.clipboard?.writeText(p.title+'\n\n'+p.body).then(()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1400);});
+}
+
+/* ============== SEARCH ============== */
+function buildIndex(){
+  const idx=[];
+  chapters.forEach(c=>idx.push({kind:'Topic',cls:'lv-macro',title:`T${c.n} · ${c.title}`,text:c.en+' '+c.sub+' '+c.tags.join(' ')+' '+c.body.replace(/<[^>]+>/g,' '),go:()=>openChapter(c.n)}));
+  glossary.forEach(g=>idx.push({kind:'Term',cls:'lv-micro',title:g.t,text:g.d+' '+g.tags.join(' '),go:()=>{showTab('glossary');}}));
+  articles.forEach(a=>idx.push({kind:'Article',cls:'lv-meso',title:a.t,text:a.src+' '+a.tags.join(' '),go:()=>window.open(a.url,'_blank')}));
+  posts.forEach(p=>idx.push({kind:'Post',cls:'lv-micro',title:p.title,text:p.cat+' '+p.body,go:()=>{showTab('social');}}));
+  return idx;
+}
+let INDEX = buildIndex();
+let kindFilter='All';
+function renderKinds(){
+  $('#searchKinds').innerHTML = `<span class="flabel">TYPE</span>`+['All','Topic','Term','Article','Post'].map(k=>
+    `<button class="chip ${k===kindFilter?'on':''}" onclick="setKind('${k}')">${k}</button>`).join('');
+}
+function setKind(k){kindFilter=k;doSearch($('#mainSearch').value);}
+function hl(text,q){if(!q)return text;return text.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');}
+function doSearch(q){
+  q=q.trim();
+  const res=$('#searchResults');
+  if(!q){res.innerHTML=`<p class="empty">Start typing to search — try "leverage", "Polycapital", "Global South", or "fiduciary".</p>`;return;}
+  const lq=q.toLowerCase();
+  const hits=INDEX.filter(it=>(kindFilter==='All'||it.kind===kindFilter) &&
+    (it.title.toLowerCase().includes(lq)||it.text.toLowerCase().includes(lq)));
+  if(!hits.length){res.innerHTML=`<p class="empty">Nothing found for "${q}". Try a shorter keyword, or switch the type filter.</p>`;return;}
+  res.innerHTML=hits.map((h,i)=>`
+    <div class="sresult" onclick="SR[${i}]()">
+      <span class="kind ${h.cls}">${h.kind}</span>
+      <div><h4>${hl(h.title,q)}</h4><p>${hl(h.text.slice(0,120),q)}…</p></div>
+    </div>`).join('');
+  window.SR=hits.map(h=>h.go);
+}
+
+/* ============== TABS ============== */
+function showTab(tab){
+  $$('.page').forEach(p=>p.classList.remove('active'));
+  $('#page-'+tab).classList.add('active');
+  $$('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('#quickSearch').addEventListener('input',e=>{
+  if(e.target.value.trim()){showTab('search');$('#mainSearch').value=e.target.value;doSearch(e.target.value);}
+});
+$('#mainSearch').addEventListener('input',e=>doSearch(e.target.value));
+
+/* ============== INIT ============== */
+renderHome();
+renderKbNav();
+(function(){const c=chapters[0];
+  $('#reader').innerHTML=buildReader(c);
+  $$('#kbNav .chap > button').forEach(b=>b.classList.toggle('open',b.dataset.cn===c.n));
+  $('#subs-'+c.n)?.classList.add('show');
+})();
+renderGloss();renderArt();renderPosts();renderKinds();renderCrawl();
+var _cb=document.getElementById('crawlBtn'); if(_cb) _cb.addEventListener('click',simulateCrawl);
+</script>
+</body>
+</html>
